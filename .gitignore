@@ -1,0 +1,7 @@
+# Runtime data lives in ~/.loop-coach, never in the repo
+.loop-coach/
+# Python
+__pycache__/
+*.pyc
+# macOS
+.DS_Store

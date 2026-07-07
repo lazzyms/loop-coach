@@ -1,0 +1,10 @@
+{
+  "name": "loop-coach",
+  "version": "0.1.0",
+  "description": "Reviews your Claude Code & Codex sessions for missed loop opportunities (turn-based verify skills, /goal, /loop, /schedule, proactive routines), dedups against what you've discarded or adopted, and keeps a running HTML report. Runs silently on session end via a backgrounded, cheap-model analysis pass.",
+  "author": {
+    "name": "Maulik Sompura"
+  },
+  "license": "MIT",
+  "keywords": ["loops", "retrospective", "claude-code", "codex", "productivity", "report", "sessions"]
+}

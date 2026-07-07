@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loop Coach report</title><style>
+:root{color-scheme:light dark;--bg:#fafafa;--card:#fff;--ink:#1a1a1a;--dim:#666;
+--line:#e5e5e5;--code:#f4f4f5;--accent:#6b4fbb}
+@media(prefers-color-scheme:dark){:root{--bg:#161618;--card:#1f1f22;--ink:#ececec;
+--dim:#9a9a9a;--line:#333;--code:#111;--accent:#b199f0}}
+:root[data-theme=dark]{--bg:#161618;--card:#1f1f22;--ink:#ececec;--dim:#9a9a9a;--line:#333;--code:#111;--accent:#b199f0}
+:root[data-theme=light]{--bg:#fafafa;--card:#fff;--ink:#1a1a1a;--dim:#666;--line:#e5e5e5;--code:#f4f4f5;--accent:#6b4fbb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:2rem 1rem}
+.wrap{max-width:900px;margin:0 auto}h1{font-size:1.5rem;margin:0 0 .25rem}
+.sub{color:var(--dim);margin:0 0 1.5rem;font-size:.9rem}
+.tiles{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.75rem}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem;min-width:110px}
+.tile b{font-size:1.6rem;display:block;line-height:1.1}.tile span{color:var(--dim);font-size:.8rem}
+h2{font-size:1rem;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);
+border-bottom:1px solid var(--line);padding-bottom:.4rem;margin:2rem 0 1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.15rem;margin-bottom:.9rem}
+.card .top{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}
+.title{font-weight:600;margin:0}.id{color:var(--dim);font-size:.8rem;font-family:ui-monospace,monospace}
+.chips{margin:.5rem 0}.chip{display:inline-block;font-size:.72rem;padding:.12rem .5rem;border-radius:999px;
+border:1px solid var(--line);color:var(--dim);margin-right:.35rem}
+.chip.lt{border-color:var(--accent);color:var(--accent)}
+.ev{color:var(--dim);font-size:.88rem;margin:.5rem 0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;
+overflow-x:auto;margin:.5rem 0 .3rem;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.guard{font-size:.83rem;color:var(--dim)}.guard b{color:var(--ink);font-weight:600}
+details{margin-top:1rem}summary{cursor:pointer;color:var(--dim)}
+.empty{color:var(--dim);font-style:italic}
+</style></head><body><div class="wrap">
+<h1>Loop Coach</h1><p class="sub">Where a loop would have helped your recent Claude Code &amp; Codex sessions · updated 2026-07-07 16:07</p>
+<div class="tiles"><div class="tile"><b>2</b><span>open</span></div><div class="tile"><b>1</b><span>adopted</span></div><div class="tile"><b>1</b><span>dismissed</span></div><div class="tile"><b>0</b><span>sessions seen</span></div></div>
+<h2>Open — hand these off next time</h2><h2 style="border:none;margin:1.4rem 0 .6rem">turn-based</h2><div class="card">
+  <div class="top"><p class="title">Add a verify-frontend skill — UI changes handed back unverified</p><span class="id">LC-0001</span></div>
+  <div class="chips"><span class="chip lt">turn-based</span>
+    <span class="chip">claude</span>
+    <span class="chip">~/apps/web</span>
+    <span class="chip">seen ×1</span>
+    <span class="chip">2026-07-07→2026-07-07</span></div>
+  <div class="ev">3 sessions declared a UI change done; you reopened each with a screenshot mismatch</div><pre>write a verify-frontend SKILL.md: start dev server, click the control, screenshot before/after, zero new console errors</pre><div class="guard"><b>Guardrail:</b> rerun from step 1 on any failure; never hand back partially verified work</div>
+</div><h2 style="border:none;margin:1.4rem 0 .6rem">goal-based</h2><div class="card">
+  <div class="top"><p class="title">Cap the p95 latency tuning with /goal</p><span class="id">LC-0002</span></div>
+  <div class="chips"><span class="chip lt">goal-based</span>
+    <span class="chip">codex</span>
+    <span class="chip">~/apps/api</span>
+    <span class="chip">seen ×1</span>
+    <span class="chip">2026-07-07→2026-07-07</span></div>
+  <div class="ev">11 back-and-forth turns nudging a benchmark; stopped at good enough</div><pre>/goal get GET /search p95 under 200ms on the load test, stop after 6 tries</pre><div class="guard"><b>Guardrail:</b> deterministic gate = the load-test number; turn cap 6</div>
+</div><h2>Adopted — loops you now run</h2><div class="card">
+  <div class="top"><p class="title">Watch the PR with /loop instead of re-asking</p><span class="id">LC-0003</span></div>
+  <div class="chips"><span class="chip lt">time-based</span>
+    <span class="chip">claude</span>
+    <span class="chip">~/apps/web</span>
+    <span class="chip">seen ×1</span>
+    <span class="chip">2026-07-07→2026-07-07</span></div>
+  <div class="ev">you asked check CI / any review comments across 4 separate prompts</div><pre>/loop 10m check my PR, address review comments, and fix failing CI</pre><div class="guard"><b>Guardrail:</b> stops when the PR merges; widen interval if CI is slow</div>
+</div><details><summary>Dismissed (1)</summary><div class="card">
+  <div class="top"><p class="title">Triage the bug channel on a schedule</p><span class="id">LC-0004</span></div>
+  <div class="chips"><span class="chip lt">proactive</span>
+    <span class="chip">codex</span>
+    <span class="chip">~/apps/api</span>
+    <span class="chip">seen ×1</span>
+    <span class="chip">2026-07-07→2026-07-07</span></div>
+  <div class="ev">you manually kicked off the same triage-and-fix flow 3 mornings running</div><pre>/schedule every hour: triage new reports in the bug channel; /goal every report triaged, actioned, responded; use a workflow to try 3 fixes in parallel worktrees with an adversarial judge</pre><div class="guard"><b>Guardrail:</b> route triage to a cheap model; capable model only for the fix judgment</div>
+</div></details>
+</div></body></html>

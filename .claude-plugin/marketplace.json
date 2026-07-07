@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "loop-coach",
+  "description": "Passively reviews your Claude Code & Codex sessions for missed loop opportunities and maintains a state-aware HTML report.",
+  "owner": {
+    "name": "Maulik Sompura"
+  },
+  "plugins": [
+    {
+      "name": "loop-coach",
+      "description": "SessionEnd hook + commands + skill that capture where a loop (turn-based verify skill, /goal, /loop, /schedule, or a proactive routine) would have improved each session, dedup against what you've already discarded or adopted, and render a running HTML report.",
+      "source": "./plugins/loop-coach",
+      "category": "productivity"
+    }
+  ]
+}
