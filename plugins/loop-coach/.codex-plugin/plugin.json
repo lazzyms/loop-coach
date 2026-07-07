@@ -1,0 +1,32 @@
+{
+  "name": "loop-coach",
+  "version": "0.1.0",
+  "description": "Reviews Claude Code and Codex sessions for missed loop opportunities, dedups against dismissed or adopted suggestions, and keeps a running HTML report.",
+  "author": {
+    "name": "Maulik Sompura",
+    "url": "https://github.com/lazzyms"
+  },
+  "homepage": "https://github.com/lazzyms/loop-coach",
+  "repository": "https://github.com/lazzyms/loop-coach",
+  "license": "MIT",
+  "keywords": ["loops", "retrospective", "claude-code", "codex", "productivity", "sessions"],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json",
+  "interface": {
+    "displayName": "Loop Coach",
+    "shortDescription": "Find where loops would have improved agent sessions.",
+    "longDescription": "Loop Coach reviews your Claude Code and Codex session transcripts, identifies where a turn-based verification skill, goal-based stop condition, time-based poll, or proactive routine would have helped, and maintains a state-aware HTML report.",
+    "developerName": "Maulik Sompura",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write", "Lifecycle hooks"],
+    "websiteURL": "https://github.com/lazzyms/loop-coach",
+    "privacyPolicyURL": "https://github.com/lazzyms/loop-coach/blob/main/README.md#cost--privacy",
+    "termsOfServiceURL": "https://github.com/lazzyms/loop-coach/blob/main/LICENSE",
+    "defaultPrompt": [
+      "Loop Coach: review my recent sessions.",
+      "Show my open loop suggestions.",
+      "Analyze today's sessions for loop opportunities."
+    ],
+    "brandColor": "#6B4FBB"
+  }
+}

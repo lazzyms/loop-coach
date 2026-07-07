@@ -1,0 +1,20 @@
+{
+  "name": "loop-coach",
+  "interface": {
+    "displayName": "Loop Coach"
+  },
+  "plugins": [
+    {
+      "name": "loop-coach",
+      "source": {
+        "source": "local",
+        "path": "./plugins/loop-coach"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -33,21 +33,22 @@ bottleneck.
 
 ## What you get
 
-- **Silent per-session analysis.** A `SessionEnd` hook analyzes each finished
-  Claude Code session in the background, on a cheap fast model, and also sweeps
-  new Codex sessions. Trivial sessions are skipped.
+- **Silent per-session analysis.** A Claude Code `SessionEnd` hook or Codex
+  `Stop` hook analyzes sessions in the background. Claude uses a cheap fast
+  model by default; Codex uses your configured model unless `LOOP_COACH_MODEL`
+  is set. Trivial sessions are skipped.
 - **A running HTML report** at `~/.loop-coach/report.html` — open suggestions
   grouped by loop type, each with the transcript evidence, a copy-paste setup
   command, and a guardrail; plus tiles for open / adopted / dismissed / seen.
 - **State-aware suggestions.** A suggestion you dismiss stays dismissed. One you
   adopt moves to "loops you now run". The same pattern seen again just bumps a
   counter instead of duplicating — enforced in the store, not just the prompt.
-- **Four commands** to read and curate: `/loop-report`, `/loop-review`,
-  `/loop-dismiss`, `/loop-adopt`.
+- **Four Claude Code commands** to read and curate: `/loop-report`,
+  `/loop-review`, `/loop-dismiss`, `/loop-adopt`.
 
 ## Install
 
-### Claude Code (full experience: hook + commands + skill)
+### Claude Code (hook + commands + skill)
 
 ```
 /plugin marketplace add lazzyms/loop-coach
@@ -58,17 +59,34 @@ Restart Claude Code so the plugin, its `SessionEnd` hook, and the `/loop-*`
 commands load. That is all — analysis now happens automatically after each
 session.
 
-Recommended backstop for Codex coverage and any skipped backlog (matches cadence
-to how often you'll act on it):
+Optional backstop for skipped backlog (matches cadence to how often you'll act
+on it):
 
 ```
 /schedule every weekday 6pm: run /loop-review --days 1
 ```
 
-### Codex and GitHub Copilot CLI (the skill, on-demand)
+### Codex (hook + skill)
 
-Codex and Copilot read `SKILL.md` skills but not Claude Code plugins, so they get
-the review skill without the auto-hook. Clone and run the installer:
+```
+codex plugin marketplace add lazzyms/loop-coach
+codex plugin add loop-coach@loop-coach
+```
+
+Start a new Codex session so the plugin skill and `Stop` hook load. Codex does
+not load the Claude Code `/loop-*` slash commands, but the hook updates the same
+`~/.loop-coach/report.html` report and you can still run the helper directly:
+
+```bash
+PY=$(find ~/.codex/plugins/cache -path '*/loop-coach/skills/loop-coach/loopcoach.py' -print -quit)
+python3 "$PY" report
+```
+
+### Skill-only install for Codex or GitHub Copilot CLI
+
+Use this if you only want the skill without the Codex hook, or for Copilot,
+which reads `SKILL.md` skills but not this plugin hook. Clone and run the
+installer:
 
 ```bash
 git clone https://github.com/lazzyms/loop-coach.git
@@ -76,8 +94,8 @@ cd loop-coach
 ./install.sh            # symlinks the skill into ~/.codex/skills and ~/.copilot/skills
 ```
 
-Then in Codex or Copilot, say **"loop coach: review my sessions for loops"**, or
-run the helper directly:
+Then in Codex or Copilot, say **"loop coach: review my sessions for loops"**,
+or run the helper directly:
 
 ```bash
 python3 ~/.codex/skills/loop-coach/loopcoach.py list --days 3
@@ -88,7 +106,7 @@ python3 ~/.codex/skills/loop-coach/loopcoach.py digest <transcript.jsonl>
 also installs the personal skill for Claude Code (use this only if you did **not**
 install the plugin, to avoid a duplicate).
 
-## Commands
+## Claude Code commands
 
 | Command | Does |
 |---|---|

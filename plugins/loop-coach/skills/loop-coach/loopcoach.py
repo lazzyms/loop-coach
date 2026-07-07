@@ -181,7 +181,12 @@ def parse(path: str) -> dict:
 # ---------- store ---------------------------------------------------------
 
 def _key(path: str) -> str:
-    return hashlib.sha1(os.path.realpath(path).encode()).hexdigest()[:16]
+    try:
+        size = os.path.getsize(path)
+    except OSError:
+        size = 0
+    raw = f"{os.path.realpath(path)}:{size}"
+    return hashlib.sha1(raw.encode()).hexdigest()[:16]
 
 
 def load_store() -> dict:
